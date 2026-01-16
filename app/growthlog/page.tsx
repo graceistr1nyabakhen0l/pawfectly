@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 // Menggunakan nama variabel arrayBlog yang ada di data/blog.ts kamu
-import { arrayBlog } from '../data/blog';
+import { arrayBlog } from '../data/growthlog';
 
 export default function BlogPage() {
     return (

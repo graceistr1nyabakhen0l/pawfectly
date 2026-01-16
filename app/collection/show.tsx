@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
-// Kita sesuaikan tipe datanya agar pas dengan data collection baru
+
 type Pet = {
     id: number;
     name: string;
@@ -13,42 +13,46 @@ type Pet = {
 };
 
 type Props = {
-    portofolios: Pet[];
+    pets: Pet[]; // Ganti dari portofolios ke pets
     activeCategory: string | null;
 };
 
-export default function ShowPortofolio({ portofolios, activeCategory }: Props) {
-    // List kategori untuk filter (Bisa kamu tambah sesuai isi data/collection.ts)
-    const categories = ["cat", "dog", "bunny", "bird"];
+// Nama fungsi kita ganti jadi ShowCollection
+export default function ShowCollection({ pets, activeCategory }: Props) {
+
+    // TAMBAHKAN "chick" di sini agar tombolnya muncul
+    const categories = ["cat", "dog", "bunny", "chick"];
 
     return (
         <main className="min-h-screen bg-[#F9E1E8] py-16 px-4">
             <div className="mx-auto max-w-7xl">
-                {/* Judul Halaman */}
+
                 <h2 className="text-4xl font-bold text-center text-[#9C4A68] mb-10">
                     Mallow's Friends
                 </h2>
 
-                {/* Category Filter - Sekarang tampil lebih estetik */}
+                {/* Category Filter */}
                 <div className="flex flex-wrap justify-center gap-3 mb-12">
                     <Link
                         href="/collection"
                         className={`px-6 py-2 rounded-full transition-all ${!activeCategory
-                                ? "bg-[#9C4A68] text-white shadow-md"
-                                : "bg-white text-[#9C4A68] hover:bg-[#FDC6D6]"
+                            ? "bg-[#9C4A68] text-white shadow-md"
+                            : "bg-white text-[#9C4A68] hover:bg-[#FDC6D6]"
                             }`}
                     >
                         All Friends
                     </Link>
+
                     {categories.map((cat) => (
                         <Link
                             key={cat}
                             href={`/collection?category=${cat}`}
                             className={`px-6 py-2 rounded-full capitalize transition-all ${activeCategory === cat
-                                    ? "bg-[#9C4A68] text-white shadow-md"
-                                    : "bg-white text-[#9C4A68] hover:bg-[#FDC6D6]"
+                                ? "bg-[#9C4A68] text-white shadow-md"
+                                : "bg-white text-[#9C4A68] hover:bg-[#FDC6D6]"
                                 }`}
                         >
+                            {/* Ini akan menampilkan "cats", "dogs", "chicks" dsb */}
                             {cat}s
                         </Link>
                     ))}
@@ -56,10 +60,9 @@ export default function ShowPortofolio({ portofolios, activeCategory }: Props) {
 
                 {/* Grid Teman Hewan */}
                 <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                    {portofolios.map((pet) => (
+                    {pets.map((pet) => (
                         <div key={pet.id} className="group relative bg-[#FFF5F7] rounded-[2.5rem] p-5 shadow-lg hover:shadow-2xl transition-all duration-300">
                             <Link href={`/collection/${pet.id}`}>
-                                {/* Foto dengan bingkai bulat */}
                                 <div className="aspect-square w-full overflow-hidden rounded-[2rem] bg-white border-4 border-white shadow-inner">
                                     <Image
                                         alt={pet.name}

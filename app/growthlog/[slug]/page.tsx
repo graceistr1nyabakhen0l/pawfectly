@@ -1,4 +1,4 @@
-import { arrayBlog } from '../../data/blog';
+import { arrayBlog } from '../../data/growthlog';
 import Link from 'next/link';
 import Image from 'next/image';
 import ReactMarkdown from 'react-markdown';

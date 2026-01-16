@@ -1,5 +1,4 @@
-import ShowPortofolio from "./show";
-// Kita panggil data dan tipe yang baru saja kita buat tadi
+import ShowCollection from "./show";
 import { arrayCollection, CollectionItem } from "../data/collection";
 
 type PageProps = {
@@ -11,7 +10,7 @@ type PageProps = {
 export default async function CollectionPage({ searchParams }: PageProps) {
     const { category } = await searchParams;
 
-    // Di sini kita ganti arrayPorto menjadi arrayCollection
+    // Logika filter tetap sama, hanya variabelnya lebih rapi
     const filteredCollection: CollectionItem[] = category
         ? arrayCollection.filter(
             (item) => item.category.toLowerCase() === category.toLowerCase()
@@ -19,10 +18,10 @@ export default async function CollectionPage({ searchParams }: PageProps) {
         : arrayCollection;
 
     return (
-        <ShowPortofolio
-            // Pastikan nama prop di komponen ShowPortofolio disesuaikan jika perlu
-            // Untuk sekarang kita tetap kirim ke 'portofolios' agar tidak merusak file show.tsx
-            portofolios={filteredCollection}
+        // 2. Gunakan nama komponen ShowCollection
+        <ShowCollection
+            // 3. Ganti nama prop dari 'portofolios' menjadi 'pets'
+            pets={filteredCollection}
             activeCategory={category ?? null}
         />
     );
