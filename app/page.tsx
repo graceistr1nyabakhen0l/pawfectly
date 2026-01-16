@@ -1,65 +1,87 @@
+"use client"; // Wajib ada agar tombol bisa diklik dan angka bisa berubah
+
+import { useState } from "react";
 import Image from "next/image";
 
 export default function Home() {
+  // 1. Kita siapkan "Ingatan" untuk Hunger Level (dimulai dari 85%)
+  const [hunger, setHunger] = useState(85);
+
+  // 2. Fungsi saat tombol snack diklik (Nambah kenyang)
+  const giveSnack = () => {
+    if (hunger < 100) {
+      setHunger(hunger + 5);
+    }
+  };
+
+  // 3. Fungsi saat tombol play diklik (Nambah lapar karena capek main)
+  const playBall = () => {
+    if (hunger > 10) {
+      setHunger(hunger - 10);
+    }
+  };
+
+  // 4. Menentukan teks status berdasarkan angka lapar
+  const getStatusText = () => {
+    if (hunger >= 80) return "Happy & Full";
+    if (hunger >= 40) return "A bit hungry...";
+    return "Feed me please! 😿";
+  };
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
+    <div className="flex min-h-screen items-center justify-center bg-[#F9E1E8] font-sans py-10">
+
+      {/* Container utama */}
+      <main className="flex min-h-[80vh] w-full max-w-3xl flex-col items-center justify-between py-16 px-16 bg-[#FFF5F7] shadow-2xl rounded-[3rem] sm:items-start transition-all">
+
+        {/* Karakter Hewan */}
+        <div className="flex h-32 w-32 items-center justify-center rounded-full bg-white border-4 border-[#FDC6D6] shadow-inner animate-bounce">
+          <span className="text-6xl">{hunger > 20 ? "🐱" : "😿"}</span>
+        </div>
+
         <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+          <h1 className="max-w-xs text-4xl font-bold leading-tight tracking-tight text-[#9C4A68]">
+            Welcome to Mallow's Home Base!
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="max-w-md text-lg leading-8 text-[#9C4A68]/70">
+            Mallow is your digital companion. He loves snacks, long naps, and
+            spending time with you in this cozy little nook.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        {/* Status bar (Bisa bergerak!) */}
+        <div className="w-full space-y-3 bg-white/50 p-6 rounded-3xl border border-[#FDC6D6]">
+          <div className="flex justify-between text-sm font-bold text-[#9C4A68]">
+            <span>Hunger Level</span>
+            <span className="transition-all">{getStatusText()}</span>
+          </div>
+          <div className="h-4 w-full bg-[#F9E1E8] rounded-full overflow-hidden border border-[#FDC6D6]">
+            {/* Lebar bar ini sekarang mengikuti variabel 'hunger' */}
+            <div
+              className="h-full bg-[#9C4A68] transition-all duration-500 ease-out"
+              style={{ width: `${hunger}%` }}
+            ></div>
+          </div>
         </div>
+
+        {/* Tombol Interaksi */}
+        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row w-full sm:w-auto">
+          <button
+            onClick={giveSnack}
+            className="flex h-12 items-center justify-center gap-2 rounded-full bg-[#9C4A68] px-8 text-[#FAF0F2] transition-all hover:scale-105 active:scale-95 shadow-lg"
+          >
+            Give Snack 🍬
+          </button>
+
+          <button
+            onClick={playBall}
+            className="flex h-12 items-center justify-center rounded-full border-2 border-solid border-[#9C4A68] px-8 text-[#9C4A68] transition-all hover:bg-[#F9E1E8] hover:scale-105 active:scale-95 shadow-sm"
+          >
+            Play Ball 🧸
+          </button>
+        </div>
+
       </main>
     </div>
   );
-}
+};
